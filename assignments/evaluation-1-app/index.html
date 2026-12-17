@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Travel Package Booking Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Online Travel Package Booking Portal</h1>
+    <form id="bookingForm" novalidate>
+      <label for="customerName">Customer Name</label>
+      <input type="text" id="customerName" required />
+      <span class="error" id="nameError"></span>
+
+      <label for="contactNumber">Contact Number</label>
+      <input type="tel" id="contactNumber" maxlength="10" required />
+      <span class="error" id="contactError"></span>
+
+      <label for="destination">Destination</label>
+      <select id="destination" required>
+        <option value="">-- Select Destination --</option>
+        <option value="Goa">Goa</option>
+        <option value="Coorg &amp; Mysuru">Coorg &amp; Mysuru</option>
+        <option value="Jaipur &amp; Udaipur">Jaipur &amp; Udaipur</option>
+        <option value="Manali &amp; Shimla">Manali &amp; Shimla</option>
+      </select>
+      <span class="error" id="destError"></span>
+
+      <label for="packageType">Package Type</label>
+      <select id="packageType" required>
+        <option value="">-- Select Package Type --</option>
+        <option value="Basic">Basic (₹5,000 per person)</option>
+        <option value="Standard">Standard (₹8,000 per person)</option>
+      </select>
+      <span class="error" id="pkgError"></span>
+
+      <label for="travellers">Number of Travellers</label>
+      <input type="number" id="travellers" min="1" required />
+      <span class="error" id="travellerError"></span>
+
+      <button type="submit">Book Package</button>
+    </form>
+
+    <div id="summaryBox" class="summary hidden"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

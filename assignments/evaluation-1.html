@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — Assignments | Evaluation 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="../index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="../about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="../learning.html" class="nav-link dropdown-toggle">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../learning.html">Overview</a></li>
+            <li><a href="../learning/html.html">HTML</a></li>
+            <li><a href="../learning/css.html">CSS</a></li>
+            <li><a href="../learning/javascript.html">Javascript</a></li>
+            <li><a href="../learning/node-js.html">Node.js</a></li>
+            <li><a href="../learning/react-js.html">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../assignments.html" class="nav-link dropdown-toggle active">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../assignments.html">Overview</a></li>
+            <li><a href="evaluation-1.html" class="active">Evaluation 1</a></li>
+            <li><a href="eval-2.html">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="../skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="../projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-tech hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">Evaluation 1</h1>
+      <p class="hero-subtitle">Online Travel Package Booking Portal using HTML, CSS, and JavaScript</p>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <!-- Question Statement -->
+    <section class="section-block">
+      <h2 class="section-heading">Problem Statement</h2>
+      <div class="student-identity-box">
+        <div class="identity-name">Design and develop an Online Travel Package Booking Portal using HTML, CSS, and JavaScript.</div>
+        <ol class="clean-list" style="margin-top:12px;margin-bottom:0;">
+          <li>The form should contain customer name, contact number, destination, package type, and number of travellers.</li>
+          <li>
+            Include a Book Package button.<br />
+            Calculate package cost:
+            <ul class="clean-list" style="margin-top:6px;margin-bottom:0;">
+              <li>Basic &ndash; ₹5,000 per person</li>
+              <li>Standard &ndash; ₹8,000 per person</li>
+            </ul>
+          </li>
+          <li>Display customer details, package details, and final cost.</li>
+          <li>Validate all required fields.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Live Interactive Solution -->
+    <section class="section-block">
+      <h2 class="section-heading">Live Interactive Solution</h2>
+      <p>
+        Fill in the travel booking form below and click <strong>Book Package</strong> to validate the inputs, calculate the package cost, and view the booking summary.
+      </p>
+
+      <div class="eval-app-shell">
+        <div class="eval-app-topbar">
+          <div><strong>Online Travel Package Booking Portal</strong> &mdash; HTML / CSS / JavaScript</div>
+          <div style="font-size:0.85rem;">Basic: ₹5,000/person &bull; Standard: ₹8,000/person</div>
+        </div>
+
+        <div class="eval-app-body">
+          <div class="eval-grid-2">
+            <!-- Booking Form -->
+            <div class="eval-panel" style="margin-bottom:0;">
+              <h4>Travel Booking Form</h4>
+              <form id="travel-booking-form" novalidate>
+                <div class="eval-form-row">
+                  <label for="cust-name">Customer Name *</label>
+                  <input type="text" id="cust-name" placeholder="e.g. Avani Timmanagoudar" required />
+                  <small id="err-name" style="color:#b91c1c;font-size:0.8rem;display:none;"></small>
+                </div>
+
+                <div class="eval-form-row">
+                  <label for="cust-contact">Contact Number *</label>
+                  <input type="tel" id="cust-contact" placeholder="10-digit mobile number" maxlength="10" required />
+                  <small id="err-contact" style="color:#b91c1c;font-size:0.8rem;display:none;"></small>
+                </div>
+
+                <div class="eval-form-row">
+                  <label for="trip-destination">Destination *</label>
+                  <select id="trip-destination" required>
+                    <option value="">-- Select Destination --</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Coorg &amp; Mysuru">Coorg &amp; Mysuru</option>
+                    <option value="Jaipur &amp; Udaipur">Jaipur &amp; Udaipur</option>
+                    <option value="Manali &amp; Shimla">Manali &amp; Shimla</option>
+                    <option value="Kerala Backwaters">Kerala Backwaters</option>
+                  </select>
+                  <small id="err-destination" style="color:#b91c1c;font-size:0.8rem;display:none;"></small>
+                </div>
+
+                <div class="eval-form-row">
+                  <label for="package-type">Package Type *</label>
+                  <select id="package-type" required>
+                    <option value="">-- Select Package Type --</option>
+                    <option value="Basic">Basic (₹5,000 per person)</option>
+                    <option value="Standard">Standard (₹8,000 per person)</option>
+                  </select>
+                  <small id="err-package" style="color:#b91c1c;font-size:0.8rem;display:none;"></small>
+                </div>
+
+                <div class="eval-form-row">
+                  <label for="num-travellers">Number of Travellers *</label>
+                  <input type="number" id="num-travellers" min="1" max="50" placeholder="Enter number of travellers" required />
+                  <small id="err-travellers" style="color:#b91c1c;font-size:0.8rem;display:none;"></small>
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                  <button type="submit" class="btn-sm" id="book-package-btn">Book Package</button>
+                  <button type="reset" class="btn-sm btn-sm-outline" id="reset-booking-btn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Booking Summary Display -->
+            <div class="eval-panel" style="margin-bottom:0;">
+              <h4>Booking Confirmation &amp; Cost Summary</h4>
+              <div id="booking-placeholder" style="color:#64748b;font-size:0.9rem;">
+                Complete and submit the booking form to display customer details, package details, and final cost.
+              </div>
+              <div id="booking-summary" style="display:none;font-size:0.92rem;">
+                <div style="background:#dcfce7;color:#166534;padding:8px 12px;border-radius:4px;font-weight:700;margin-bottom:14px;">
+                  Package Booked Successfully!
+                </div>
+                <table class="portfolio-table" style="margin:0;">
+                  <tbody>
+                    <tr><th>Customer Name</th><td id="sum-name"></td></tr>
+                    <tr><th>Contact Number</th><td id="sum-contact"></td></tr>
+                    <tr><th>Destination</th><td id="sum-destination"></td></tr>
+                    <tr><th>Package Type</th><td id="sum-package"></td></tr>
+                    <tr><th>Rate Per Person</th><td id="sum-rate"></td></tr>
+                    <tr><th>Number of Travellers</th><td id="sum-travellers"></td></tr>
+                    <tr><th>Final Cost</th><td><strong id="sum-total" style="color:#226e93;font-size:1.05rem;"></strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Standalone Source Code -->
+    <section class="section-block">
+      <h2 class="section-heading">Complete HTML, CSS &amp; JavaScript Solution Code</h2>
+      <p>Standalone files are also saved in <code>assignments/evaluation-1-app/</code>.</p>
+
+      <h3 class="sub-heading">1. <code>index.html</code></h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/evaluation-1-app/index.html</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Online Travel Package Booking Portal&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;Online Travel Package Booking Portal&lt;/h1&gt;
+    &lt;form id="bookingForm" novalidate&gt;
+      &lt;label for="customerName"&gt;Customer Name&lt;/label&gt;
+      &lt;input type="text" id="customerName" required /&gt;
+      &lt;span class="error" id="nameError"&gt;&lt;/span&gt;
+
+      &lt;label for="contactNumber"&gt;Contact Number&lt;/label&gt;
+      &lt;input type="tel" id="contactNumber" maxlength="10" required /&gt;
+      &lt;span class="error" id="contactError"&gt;&lt;/span&gt;
+
+      &lt;label for="destination"&gt;Destination&lt;/label&gt;
+      &lt;select id="destination" required&gt;
+        &lt;option value=""&gt;-- Select Destination --&lt;/option&gt;
+        &lt;option value="Goa"&gt;Goa&lt;/option&gt;
+        &lt;option value="Coorg &amp; Mysuru"&gt;Coorg &amp; Mysuru&lt;/option&gt;
+        &lt;option value="Jaipur &amp; Udaipur"&gt;Jaipur &amp; Udaipur&lt;/option&gt;
+        &lt;option value="Manali &amp; Shimla"&gt;Manali &amp; Shimla&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;span class="error" id="destError"&gt;&lt;/span&gt;
+
+      &lt;label for="packageType"&gt;Package Type&lt;/label&gt;
+      &lt;select id="packageType" required&gt;
+        &lt;option value=""&gt;-- Select Package Type --&lt;/option&gt;
+        &lt;option value="Basic"&gt;Basic (₹5,000 per person)&lt;/option&gt;
+        &lt;option value="Standard"&gt;Standard (₹8,000 per person)&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;span class="error" id="pkgError"&gt;&lt;/span&gt;
+
+      &lt;label for="travellers"&gt;Number of Travellers&lt;/label&gt;
+      &lt;input type="number" id="travellers" min="1" required /&gt;
+      &lt;span class="error" id="travellerError"&gt;&lt;/span&gt;
+
+      &lt;button type="submit"&gt;Book Package&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;div id="summaryBox" class="summary hidden"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <h3 class="sub-heading">2. <code>styles.css</code></h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/evaluation-1-app/styles.css</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 11px;
+  background: #226e93;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.84rem;
+  display: block;
+  margin-top: 4px;
+}
+
+.summary {
+  margin-top: 22px;
+  padding: 16px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none;
+}</code></pre>
+      </div>
+
+      <h3 class="sub-heading">3. <code>script.js</code></h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/evaluation-1-app/script.js</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>document.getElementById('bookingForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById('customerName').value.trim();
+  const contact = document.getElementById('contactNumber').value.trim();
+  const destination = document.getElementById('destination').value;
+  const packageType = document.getElementById('packageType').value;
+  const travellers = parseInt(document.getElementById('travellers').value, 10);
+
+  document.querySelectorAll('.error').forEach((el) =&gt; (el.textContent = ''));
+
+  let valid = true;
+  if (!/^[A-Za-z\s]{2,}$/.test(name)) {
+    document.getElementById('nameError').textContent = 'Enter a valid customer name (letters only).';
+    valid = false;
+  }
+  if (!/^\d{10}$/.test(contact)) {
+    document.getElementById('contactError').textContent = 'Enter a valid 10-digit contact number.';
+    valid = false;
+  }
+  if (!destination) {
+    document.getElementById('destError').textContent = 'Please select a destination.';
+    valid = false;
+  }
+  if (!packageType) {
+    document.getElementById('pkgError').textContent = 'Please select a package type.';
+    valid = false;
+  }
+  if (isNaN(travellers) || travellers &lt; 1) {
+    document.getElementById('travellerError').textContent = 'Number of travellers must be at least 1.';
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  const ratePerPerson = packageType === 'Standard' ? 8000 : 5000;
+  const finalCost = ratePerPerson * travellers;
+
+  const summaryBox = document.getElementById('summaryBox');
+  summaryBox.classList.remove('hidden');
+  summaryBox.innerHTML = `
+    &lt;h3&gt;Booking Confirmation&lt;/h3&gt;
+    &lt;p&gt;&lt;strong&gt;Customer Name:&lt;/strong&gt; ${name}&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Contact Number:&lt;/strong&gt; ${contact}&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Destination:&lt;/strong&gt; ${destination}&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Package Type:&lt;/strong&gt; ${packageType} (₹${ratePerPerson.toLocaleString('en-IN')} / person)&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Number of Travellers:&lt;/strong&gt; ${travellers}&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Final Cost:&lt;/strong&gt; ₹${finalCost.toLocaleString('en-IN')}&lt;/p&gt;
+  `;
+});</code></pre>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view Eval 2 :</div>
+        <div class="cta-action"><a href="eval-2.html" class="btn-cta">Eval 2</a></div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-label">Back to Assignments overview :</div>
+        <div class="cta-action"><a href="../assignments.html" class="btn-cta">Assignments</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script>window.PORTFOLIO_ROOT = '../';</script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('travel-booking-form');
+      const placeholder = document.getElementById('booking-placeholder');
+      const summary = document.getElementById('booking-summary');
+
+      function setError(id, msg) {
+        const el = document.getElementById(id);
+        if (msg) {
+          el.textContent = msg;
+          el.style.display = 'block';
+        } else {
+          el.textContent = '';
+          el.style.display = 'none';
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('cust-name').value.trim();
+        const contact = document.getElementById('cust-contact').value.trim();
+        const destination = document.getElementById('trip-destination').value;
+        const packageType = document.getElementById('package-type').value;
+        const travellersRaw = document.getElementById('num-travellers').value.trim();
+        const travellers = parseInt(travellersRaw, 10);
+
+        let isValid = true;
+
+        if (!/^[A-Za-z\s]{2,}$/.test(name)) {
+          setError('err-name', 'Please enter a valid customer name (at least 2 letters).');
+          isValid = false;
+        } else {
+          setError('err-name', '');
+        }
+
+        if (!/^\d{10}$/.test(contact)) {
+          setError('err-contact', 'Please enter a valid 10-digit contact number.');
+          isValid = false;
+        } else {
+          setError('err-contact', '');
+        }
+
+        if (!destination) {
+          setError('err-destination', 'Please choose a travel destination.');
+          isValid = false;
+        } else {
+          setError('err-destination', '');
+        }
+
+        if (!packageType) {
+          setError('err-package', 'Please choose a package type (Basic or Standard).');
+          isValid = false;
+        } else {
+          setError('err-package', '');
+        }
+
+        if (!travellersRaw || isNaN(travellers) || travellers < 1) {
+          setError('err-travellers', 'Please enter at least 1 traveller.');
+          isValid = false;
+        } else {
+          setError('err-travellers', '');
+        }
+
+        if (!isValid) {
+          summary.style.display = 'none';
+          placeholder.style.display = 'block';
+          return;
+        }
+
+        const rate = packageType === 'Standard' ? 8000 : 5000;
+        const total = rate * travellers;
+
+        document.getElementById('sum-name').textContent = name;
+        document.getElementById('sum-contact').textContent = contact;
+        document.getElementById('sum-destination').textContent = destination;
+        document.getElementById('sum-package').textContent = packageType;
+        document.getElementById('sum-rate').textContent = '₹' + rate.toLocaleString('en-IN') + ' per person';
+        document.getElementById('sum-travellers').textContent = travellers;
+        document.getElementById('sum-total').textContent = '₹' + total.toLocaleString('en-IN');
+
+        placeholder.style.display = 'none';
+        summary.style.display = 'block';
+      });
+
+      document.getElementById('reset-booking-btn').addEventListener('click', function () {
+        ['err-name', 'err-contact', 'err-destination', 'err-package', 'err-travellers'].forEach((id) =>
+          setError(id, '')
+        );
+        summary.style.display = 'none';
+        placeholder.style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>

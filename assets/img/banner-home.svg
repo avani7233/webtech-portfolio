@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071828"/>
+      <stop offset="50%" stop-color="#0d2c48"/>
+      <stop offset="100%" stop-color="#143d61"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="65%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#49aad4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#071828" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="420" fill="url(#bgGrad)"/>
+  <rect width="1440" height="420" fill="url(#glow)"/>
+  <!-- Subtle horizontal tech grid & binary texture -->
+  <g stroke="#3b82b6" stroke-opacity="0.18" stroke-width="1">
+    <line x1="0" y1="70" x2="1440" y2="70"/>
+    <line x1="0" y1="140" x2="1440" y2="140"/>
+    <line x1="0" y1="210" x2="1440" y2="210"/>
+    <line x1="0" y1="280" x2="1440" y2="280"/>
+    <line x1="0" y1="350" x2="1440" y2="350"/>
+  </g>
+  <g fill="#6bb5e0" fill-opacity="0.16" font-family="monospace" font-size="16">
+    <text x="40" y="55">1010 0011 1010 0101 1100 0010 1010 1101</text>
+    <text x="110" y="125">0110 1010 1110 0001 1010 0100 1101 0010</text>
+    <text x="20" y="195">1001 0010 1010 1011 0101 1100 0010 1010</text>
+    <text x="85" y="265">1100 1010 0011 1010 0110 0001 1010 1101</text>
+    <text x="45" y="335">0010 1101 1010 0101 1001 1010 0011 0110</text>
+  </g>
+  <!-- Laptop & Cloud wireframe on the right side matching screenshot -->
+  <g transform="translate(755, 22)" opacity="0.52">
+    <!-- Laptop screen -->
+    <rect x="0" y="0" width="420" height="275" rx="14" fill="#091d30" stroke="#7ec4eb" stroke-width="4"/>
+    <rect x="18" y="18" width="384" height="239" rx="6" fill="#173d5e"/>
+    <!-- Cloud inside screen -->
+    <path d="M130 185 C102 185 84 166 84 142 C84 120 100 102 121 98 C131 72 158 55 189 55 C224 55 253 76 263 106 C284 108 302 125 302 146 C302 168 284 185 260 185 Z"
+          fill="none" stroke="#9ad7f5" stroke-width="4"/>
+    <!-- Laptop base -->
+    <path d="M-28 285 L448 285 L480 340 L-60 340 Z" fill="#0b2236" stroke="#7ec4eb" stroke-width="3"/>
+    <rect x="155" y="294" width="110" height="12" rx="4" fill="#4f8ab0"/>
+  </g>
+  <!-- Secondary floating cloud right -->
+  <path d="M1230 198 C1210 198 1196 184 1196 167 C1196 151 1208 138 1223 135 C1230 116 1250 104 1272 104 C1298 104 1319 119 1326 141 C1342 143 1354 155 1354 170 C1354 186 1341 198 1324 198 Z"
+        fill="none" stroke="#8ad0f5" stroke-opacity="0.45" stroke-width="2.5"/>
+  <!-- Dotted arrow left -->
+  <g fill="#8ad0f5" fill-opacity="0.4">
+    <circle cx="320" cy="245" r="3"/><circle cx="332" cy="245" r="3"/><circle cx="344" cy="245" r="3"/>
+    <circle cx="356" cy="245" r="3"/><circle cx="356" cy="235" r="3"/><circle cx="356" cy="255" r="3"/>
+    <circle cx="368" cy="245" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — HTML</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="../index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="../about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="../learning.html" class="nav-link dropdown-toggle active">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../learning.html">Overview</a></li>
+            <li><a href="html.html" class="active">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="javascript.html">Javascript</a></li>
+            <li><a href="node-js.html">Node.js</a></li>
+            <li><a href="react-js.html">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../assignments.html" class="nav-link dropdown-toggle">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../assignments.html">Overview</a></li>
+            <li><a href="../assignments/evaluation-1.html">Evaluation 1</a></li>
+            <li><a href="../assignments/eval-2.html">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="../skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="../projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-tech hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">HTML</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="section-block">
+      <h2 class="section-heading">HTML Fundamentals</h2>
+      <p>
+        HTML (HyperText Markup Language) is the standard markup language used to structure content on the web. It defines headings, paragraphs, links, images, lists, tables, and interactive forms using semantic elements.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Structure :</strong> Document skeleton using <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code>.</li>
+        <li><strong>Attributes :</strong> Additional element metadata such as <code>id</code>, <code>class</code>, <code>href</code>, <code>src</code>, and <code>alt</code>.</li>
+        <li><strong>Lists :</strong> Ordered (<code>&lt;ol&gt;</code>), unordered (<code>&lt;ul&gt;</code>), and description lists.</li>
+        <li><strong>Forms :</strong> Interactive inputs, labels, radio buttons, checkboxes, and built-in validation attributes.</li>
+        <li><strong>Links and Images :</strong> Hyperlinks (<code>&lt;a&gt;</code>) and responsive embedded media (<code>&lt;img&gt;</code>).</li>
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">HTML and CSS Showcase — Travel Blog</h2>
+      <ul class="clean-list">
+        <li><strong>a. Name :</strong> Simple Travel Blog</li>
+        <li><strong>b. Description :</strong> A clean, multi-post travel journal layout featuring destination highlights, photography cards, and navigation links.</li>
+        <li><strong>c. Technologies :</strong> HTML5, CSS3</li>
+        <li><strong>d. Features :</strong> Semantic header &amp; navigation bar, CSS Grid / Flexbox layout, interactive hover states, and responsive cards.</li>
+        <li><strong>e. Challenges and Solutions :</strong> Maintaining consistent card spacing across different screen widths was solved using responsive CSS grid tracks and flex wrapping.</li>
+        <li><strong>f. Reflection on Learning :</strong> Gained hands-on fluency in structuring semantic HTML documents and pairing them with modular external stylesheets.</li>
+      </ul>
+
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>index.html (Travel Blog)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Wanderlust Travel Blog&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Wanderlust Journal&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#destinations"&gt;Destinations&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#tips"&gt;Travel Tips&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id="destinations"&gt;
+    &lt;article class="post"&gt;
+      &lt;h2&gt;Exploring Coastal Karnataka&lt;/h2&gt;
+      &lt;p&gt;Scenic beaches, heritage temples, and vibrant local cuisine.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Avani Timmanagoudar&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Travel Blog — Header &amp; Navigation</span></div>
+          <div class="preview-card-body">
+            <div style="background:#226e93;color:#fff;padding:14px;border-radius:4px;text-align:center;">
+              <strong>Wanderlust Journal</strong>
+              <div style="font-size:0.78rem;margin-top:6px;opacity:0.9;">Destinations &nbsp;|&nbsp; Travel Tips &nbsp;|&nbsp; About</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Travel Blog — Post Layout</span></div>
+          <div class="preview-card-body">
+            <div style="border:1px solid #cbd5e1;padding:12px;border-radius:4px;">
+              <strong>Exploring Coastal Karnataka</strong>
+              <p style="margin:6px 0 0;font-size:0.82rem;color:#475569;">Semantic article card styled with CSS Grid &amp; clean margins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view CSS :</div>
+        <div class="cta-action"><a href="css.html" class="btn-cta">CSS</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script>window.PORTFOLIO_ROOT = '../';</script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

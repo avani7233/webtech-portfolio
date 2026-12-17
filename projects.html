@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — Projects</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="learning.html" class="nav-link dropdown-toggle">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="learning.html">Overview</a></li>
+            <li><a href="learning/html.html">HTML</a></li>
+            <li><a href="learning/css.html">CSS</a></li>
+            <li><a href="learning/javascript.html">Javascript</a></li>
+            <li><a href="learning/node-js.html">Node.js</a></li>
+            <li><a href="learning/react-js.html">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link dropdown-toggle">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="assignments.html">Overview</a></li>
+            <li><a href="assignments/evaluation-1.html">Evaluation 1</a></li>
+            <li><a href="assignments/eval-2.html">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link active">Projects</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-projects hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">Web Development Projects</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="section-block">
+      <h2 class="section-heading">TOPIC : Result Analysis using React</h2>
+
+      <h3 class="sub-heading">Team Details</h3>
+      <div class="portfolio-table-wrap">
+        <table class="portfolio-table">
+          <thead>
+            <tr>
+              <th>SL. NO</th>
+              <th>NAME</th>
+              <th>USN</th>
+              <th>ROLL NO</th>
+              <th>DIVISION</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Avani Timmanagoudar</strong></td>
+              <td>01fe25bcs012</td>
+              <td>109</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Team Member 2</td>
+              <td>01fe25bcsXXX</td>
+              <td>—</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Team Member 3</td>
+              <td>01fe25bcsXXX</td>
+              <td>—</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Team Member 4</td>
+              <td>01fe25bcsXXX</td>
+              <td>—</td>
+              <td>A</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Problem Statement</h3>
+      <p>
+        Manual semester result compilation and student performance tracking across courses is time-consuming and error-prone. Students and faculty need a centralized, interactive React web application to visualize SGPA/CGPA trends, compare subject-wise performance, generate downloadable academic reports, and receive timely examination alerts.
+      </p>
+
+      <h3 class="sub-heading">Objectives</h3>
+      <ul class="clean-list">
+        <li>Provide secure role-based registration and login for students and faculty administrators.</li>
+        <li>Visualize semester-wise marks, SGPA, and CGPA dynamically using interactive dashboards.</li>
+        <li>Enable side-by-side subject and semester performance comparisons.</li>
+        <li>Automate exam schedule notifications and structured academic report generation.</li>
+      </ul>
+
+      <h3 class="sub-heading">Functional Requirements</h3>
+      <ul class="clean-list">
+        <li>User authentication and profile management (Student &amp; Admin roles).</li>
+        <li>Admin upload and update of student marks, credits, and exam alerts.</li>
+        <li>Academic performance breakdown by semester and course code.</li>
+        <li>Performance comparison charts across semesters and peer averages.</li>
+        <li>Exportable report generation and exam alert notifications.</li>
+      </ul>
+
+      <h3 class="sub-heading">Non-Functional Requirements</h3>
+      <ul class="clean-list">
+        <li>Responsive layout supporting desktop, tablet, and mobile viewports.</li>
+        <li>Fast client-side rendering with React Virtual DOM and modular components.</li>
+        <li>Data integrity and input validation across all forms and API endpoints.</li>
+        <li>Clean, intuitive navigation with minimal learning curve.</li>
+        <li>Maintainable codebase structured by feature modules.</li>
+      </ul>
+
+      <h3 class="sub-heading">Block Diagram</h3>
+      <div style="margin:16px 0 32px;">
+        <img src="assets/img/architecture-diagram.svg" alt="Result Analysis System Architecture Block Diagram" />
+      </div>
+
+      <h3 class="sub-heading">Module Description</h3>
+      <ol class="clean-list">
+        <li>Registration Module</li>
+        <li>Login Module</li>
+        <li>Home Module</li>
+        <li>Admin Module</li>
+        <li>Academic Performance Module</li>
+        <li>Performance Comparison Module</li>
+        <li>Report Module</li>
+        <li>Exams Alerts Module</li>
+      </ol>
+    </section>
+
+    <section class="section-block">
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">1. Registration Module</h3>
+          <ul class="clean-list">
+            <li>Collects student Name, USN (<code>01fe25bcs012</code>), Roll No (<code>109</code>), Division (<code>A</code>), email, and password.</li>
+            <li>Validates uniqueness of USN and enforces strong password rules before account creation.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Registration UI</span></div>
+          <div class="preview-card-body">
+            <strong>Create Student Account</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Fields: Full Name &bull; USN &bull; Roll No &bull; Division &bull; Password</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">2. Login Module</h3>
+          <ul class="clean-list">
+            <li>Authenticates Student and Admin credentials against the backend user table.</li>
+            <li>Routes users to their role-appropriate dashboard upon successful sign-in.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Login UI</span></div>
+          <div class="preview-card-body">
+            <strong>Sign In — Result Portal</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">USN / Email &bull; Password &bull; Role Selection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">3. Home Module</h3>
+          <ul class="clean-list">
+            <li>Central landing dashboard displaying quick stats, current CGPA summary, and navigation shortcuts.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Dashboard Home UI</span></div>
+          <div class="preview-card-body">
+            <strong>Welcome, Avani Timmanagoudar</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Overview cards: Current SGPA &bull; Credits Earned &bull; Upcoming Exams</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">4. Admin Module</h3>
+          <ul class="clean-list">
+            <li>Allows faculty/administrators to add, edit, and publish course grades and exam announcements.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Admin Control Panel</span></div>
+          <div class="preview-card-body">
+            <strong>Manage Marks &amp; Students</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Add / Update Grade Records &bull; Publish Exam Alerts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">5. Academic Performance Module</h3>
+          <ul class="clean-list">
+            <li>Displays subject-wise internal marks, external marks, total grades, and semester SGPA calculations.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Academic Performance</span></div>
+          <div class="preview-card-body">
+            <strong>Semester Grade Breakdown</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Course Code &bull; Credits &bull; Grade Point &bull; SGPA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">6. Performance Comparison Module</h3>
+          <ul class="clean-list">
+            <li>Compares student performance across semesters and visualizes strengths and improvement areas.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Comparison Analytics</span></div>
+          <div class="preview-card-body">
+            <strong>Semester Trend Chart</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Sem-by-Sem SGPA Trajectory &amp; Subject Comparison</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split" style="margin-bottom:32px;">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">7. Report Module</h3>
+          <ul class="clean-list">
+            <li>Generates structured, printable academic performance transcripts with student USN and Roll No details.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Report Generator</span></div>
+          <div class="preview-card-body">
+            <strong>Downloadable Transcript</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">PDF / Print Summary for USN: 01fe25bcs012</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-split">
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">8. Exams Alerts Module</h3>
+          <ul class="clean-list">
+            <li>Broadcasts upcoming ISA/ESA timetables, revaluation deadlines, and result release notifications.</li>
+          </ul>
+        </div>
+        <div class="preview-card">
+          <div class="preview-card-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Exams Alerts</span></div>
+          <div class="preview-card-body">
+            <strong>Upcoming Schedule Alerts</strong><br />
+            <span style="color:#64748b;font-size:0.82rem;">Timetable Reminders &amp; Submission Deadlines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view my contact :</div>
+        <div class="cta-action"><a href="contact.html" class="btn-cta">Contact</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

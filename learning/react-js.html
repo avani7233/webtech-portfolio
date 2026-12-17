@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — React.js</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="../index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="../about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="../learning.html" class="nav-link dropdown-toggle active">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../learning.html">Overview</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="javascript.html">Javascript</a></li>
+            <li><a href="node-js.html">Node.js</a></li>
+            <li><a href="react-js.html" class="active">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../assignments.html" class="nav-link dropdown-toggle">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../assignments.html">Overview</a></li>
+            <li><a href="../assignments/evaluation-1.html">Evaluation 1</a></li>
+            <li><a href="../assignments/eval-2.html">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="../skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="../projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-tech hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">React.js</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="section-block">
+      <h2 class="section-heading">React.js Concepts</h2>
+      <ul class="clean-list">
+        <li><strong>Components :</strong> Modular, reusable UI building blocks with isolated logic and markup.</li>
+        <li><strong>JSX :</strong> Declarative syntax extension combining JavaScript expressions with HTML-like UI structure.</li>
+        <li><strong>State :</strong> Component-level reactive data managed with <code>useState</code> and <code>useEffect</code> hooks.</li>
+        <li><strong>Props :</strong> Unidirectional data flow from parent components to child components.</li>
+        <li><strong>Event Handling :</strong> Declarative event bindings like <code>onClick</code>, <code>onChange</code>, and <code>onSubmit</code>.</li>
+        <li><strong>Virtual DOM :</strong> Efficient UI diffing and batched DOM updates for responsive rendering.</li>
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">REACT.JS Showcase — Online Pizza Order</h2>
+      <p>
+        Developed a multi-page <strong>Online Pizza Order</strong> application using React.js, React Router, CSS3, and Hooks. It includes dedicated routes for Home, Menu (mapped dynamically via <code>MenuList</code> &amp; <code>MenuItem</code>), About, and Contact.
+      </p>
+
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>App.js &amp; Menu.js</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Menu from './pages/Menu';
+import About from './pages/About';
+import Contact from './pages/Contact';
+
+function App() {
+  return (
+    &lt;Router&gt;
+      &lt;Navbar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/menu" element={&lt;Menu /&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+        &lt;Route path="/contact" element={&lt;Contact /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/Router&gt;
+  );
+}
+
+export default App;</code></pre>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view Assignments :</div>
+        <div class="cta-action"><a href="../assignments.html" class="btn-cta">Assignments</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script>window.PORTFOLIO_ROOT = '../';</script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

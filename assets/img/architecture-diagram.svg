@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440">
+  <rect width="960" height="440" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="480" y="38" text-anchor="middle" fill="#1e293b" font-family="Georgia, serif" font-size="19" font-weight="bold">
+    Result Analysis using React — System Architecture Block Diagram
+  </text>
+
+  <!-- Actors Left -->
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="40" y="95" width="160" height="58" rx="6" fill="#226e93"/>
+    <text x="120" y="129" fill="#ffffff" font-weight="bold">Student / User</text>
+
+    <rect x="40" y="220" width="160" height="58" rx="6" fill="#1e293b"/>
+    <text x="120" y="254" fill="#ffffff" font-weight="bold">Admin / Faculty</text>
+
+    <!-- React Frontend -->
+    <rect x="275" y="80" width="210" height="260" rx="8" fill="#ffffff" stroke="#226e93" stroke-width="2.5"/>
+    <rect x="275" y="80" width="210" height="36" rx="8" fill="#226e93"/>
+    <text x="380" y="103" fill="#ffffff" font-weight="bold">React.js Frontend</text>
+    <rect x="295" y="132" width="170" height="34" rx="4" fill="#e0f2fe"/>
+    <text x="380" y="153" fill="#0f172a">Registration &amp; Login</text>
+    <rect x="295" y="178" width="170" height="34" rx="4" fill="#e0f2fe"/>
+    <text x="380" y="199" fill="#0f172a">Performance Dashboard</text>
+    <rect x="295" y="224" width="170" height="34" rx="4" fill="#e0f2fe"/>
+    <text x="380" y="245" fill="#0f172a">SGPA / CGPA Comparison</text>
+    <rect x="295" y="270" width="170" height="34" rx="4" fill="#e0f2fe"/>
+    <text x="380" y="291" fill="#0f172a">Reports &amp; Exam Alerts</text>
+
+    <!-- Backend API -->
+    <rect x="555" y="115" width="180" height="190" rx="8" fill="#ffffff" stroke="#3c873a" stroke-width="2.5"/>
+    <rect x="555" y="115" width="180" height="36" rx="8" fill="#3c873a"/>
+    <text x="645" y="138" fill="#ffffff" font-weight="bold">Node.js + Express</text>
+    <text x="645" y="182" fill="#334155">REST API Routes</text>
+    <text x="645" y="210" fill="#334155">Auth &amp; Role Guard</text>
+    <text x="645" y="238" fill="#334155">Result Aggregation</text>
+    <text x="645" y="266" fill="#334155">PDF / CSV Export</text>
+
+    <!-- Database -->
+    <rect x="795" y="140" width="130" height="140" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+    <rect x="795" y="140" width="130" height="36" rx="8" fill="#475569"/>
+    <text x="860" y="163" fill="#ffffff" font-weight="bold">SQL Database</text>
+    <text x="860" y="205" fill="#334155">Students</text>
+    <text x="860" y="228" fill="#334155">Marks &amp; Courses</text>
+    <text x="860" y="251" fill="#334155">Exam Alerts</text>
+  </g>
+
+  <!-- Connector Arrows -->
+  <g stroke="#475569" stroke-width="2.2" fill="none">
+    <line x1="200" y1="124" x2="275" y2="148"/>
+    <line x1="200" y1="249" x2="275" y2="230"/>
+    <line x1="485" y1="210" x2="555" y2="210"/>
+    <line x1="735" y1="210" x2="795" y2="210"/>
+  </g>
+</svg>

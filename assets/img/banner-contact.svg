@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice">
+  <rect width="1440" height="360" fill="#e9edf1"/>
+  <!-- Soft overhead desk shadow & white stationery card matching Contact screenshot -->
+  <g transform="translate(80, -30) rotate(-18)">
+    <rect x="0" y="0" width="120" height="120" rx="18" fill="#d3c2b0"/>
+    <circle cx="60" cy="60" r="32" fill="#e9edf1"/>
+  </g>
+  <line x1="0" y1="60" x2="1440" y2="275" stroke="#2c3e50" stroke-opacity="0.22" stroke-width="3"/>
+  <g transform="translate(390, 42) rotate(-3)">
+    <rect x="6" y="10" width="660" height="270" rx="3" fill="#cfd6dd" fill-opacity="0.55"/>
+    <rect x="0" y="0" width="660" height="270" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <path d="M1080 350 Q1160 270 1280 320 T1430 290" fill="none" stroke="#c0ab96" stroke-width="3"/>
+</svg>

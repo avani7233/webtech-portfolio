@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apartment Maintenance — Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; color: #1e293b; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 28px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #226e93; color: #fff; }
+    button { background: #226e93; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h1>Apartment Maintenance Dashboard</h1>
+    <button onclick="localStorage.removeItem('aptUser');location.href='/login.html'">Logout</button>
+  </div>
+  <p id="userBanner"></p>
+
+  <h2>Apartment Details &amp; Monthly Charges</h2>
+  <table>
+    <thead><tr><th>Block</th><th>Flat No</th><th>Resident</th><th>Category</th><th>Monthly Charge</th></tr></thead>
+    <tbody id="apartmentsBody"></tbody>
+  </table>
+
+  <h2>Submit Maintenance Complaint</h2>
+  <form id="complaintForm">
+    <input type="text" id="flatNo" placeholder="Flat No (e.g. A-109)" required />
+    <input type="text" id="category" placeholder="Category (e.g. Plumbing)" required />
+    <input type="text" id="description" placeholder="Issue description" required />
+    <button type="submit">Submit Request</button>
+  </form>
+
+  <h2>Maintenance Requests</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Flat No</th><th>Category</th><th>Description</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody id="requestsBody"></tbody>
+  </table>
+
+  <h2>Maintenance &amp; Payment Details</h2>
+  <table>
+    <thead><tr><th>Flat No</th><th>Category</th><th>Monthly Charge</th><th>Request Status</th><th>Payment Status</th><th>Date</th><th>Action</th></tr></thead>
+    <tbody id="paymentsBody"></tbody>
+  </table>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('aptUser') || 'null');
+    if (!user) location.href = '/login.html';
+    document.getElementById('userBanner').textContent = `Logged in as ${user.username} (${user.role})`;
+
+    async function loadDashboard() {
+      const [apts, reqs, pays] = await Promise.all([
+        fetch('/api/apartments').then((r) => r.json()),
+        fetch('/api/requests').then((r) => r.json()),
+        fetch('/api/maintenance-payments').then((r) => r.json())
+      ]);
+
+      document.getElementById('apartmentsBody').innerHTML = apts
+        .map((a) => `<tr><td>${a.block_name}</td><td>${a.flat_no}</td><td>${a.resident_name}</td><td>${a.category}</td><td>${a.monthly_charge}</td></tr>`)
+        .join('');
+
+      document.getElementById('requestsBody').innerHTML = reqs
+        .map((r) => `<tr>
+          <td>${r.request_id}</td><td>${r.flat_no}</td><td>${r.category}</td><td>${r.description}</td><td>${r.status}</td>
+          <td>${user.role === 'admin'
+            ? `<select onchange="updateStatus(${r.request_id}, this.value)">
+                 <option ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                 <option ${r.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                 <option ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+               </select>`
+            : 'Admin only'}</td>
+        </tr>`).join('');
+
+      document.getElementById('paymentsBody').innerHTML = pays
+        .map((p) => `<tr>
+          <td>${p.flat_no}</td><td>${p.category}</td><td>${p.monthly_charge}</td><td>${p.request_status}</td>
+          <td>${p.payment_status}</td><td>${p.payment_date || '-'}</td>
+          <td>${p.payment_status === 'Pending' ? `<button onclick="markPaid('${p.flat_no}')">Pay</button>` : 'Paid'}</td>
+        </tr>`).join('');
+    }
+
+    async function updateStatus(id, status) {
+      await fetch(`/api/requests/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadDashboard();
+    }
+
+    async function markPaid(flatNo) {
+      await fetch(`/api/payments/${flatNo}/pay`, { method: 'POST' });
+      loadDashboard();
+    }
+
+    document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          flat_no: document.getElementById('flatNo').value,
+          category: document.getElementById('category').value,
+          description: document.getElementById('description').value
+        })
+      });
+      e.target.reset();
+      loadDashboard();
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — Node.js</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="../index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="../about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="../learning.html" class="nav-link dropdown-toggle active">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../learning.html">Overview</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="javascript.html">Javascript</a></li>
+            <li><a href="node-js.html" class="active">Node.js</a></li>
+            <li><a href="react-js.html">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../assignments.html" class="nav-link dropdown-toggle">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../assignments.html">Overview</a></li>
+            <li><a href="../assignments/evaluation-1.html">Evaluation 1</a></li>
+            <li><a href="../assignments/eval-2.html">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="../skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="../projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-node hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">Node.js</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="section-block">
+      <h2 class="section-heading">Node.js Architecture &amp; Core Modules</h2>
+      <ul class="clean-list">
+        <li><strong>Non-blocking I/O :</strong> Asynchronous input/output enables high concurrency without waiting on slow disk or network calls.</li>
+        <li><strong>Event-driven architecture :</strong> Uses an event loop and callbacks/promises to handle incoming requests efficiently.</li>
+        <li><strong>Extensive module ecosystem :</strong> Access to npm packages such as Express, MySQL2, and dotenv.</li>
+        <li><strong>Single-threaded model :</strong> Lightweight execution ideal for scalable REST APIs and microservices.</li>
+        <li><strong>Core Modules :</strong> Built-in modules including <code>fs</code>, <code>http</code>, <code>path</code>, and <code>events</code>.</li>
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">NODE.JS AND EXPRESS — Movie Management API</h2>
+      <p>
+        Built a RESTful Movie Management back-end using Node.js, Express.js, and MySQL supporting complete CRUD operations across <code>POST /movies</code>, <code>GET /movies</code>, <code>PUT /movies/:id</code>, and <code>DELETE /movies/:id</code>.
+      </p>
+
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>server.js (Movie Management)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>const express = require('express');
+const mysql = require('mysql2');
+const app = express();
+
+app.use(express.json());
+
+const db = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'movie_db'
+});
+
+app.get('/movies', (req, res) =&gt; {
+  db.query('SELECT * FROM movies', (err, results) =&gt; {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+app.post('/movies', (req, res) =&gt; {
+  const { title, genre, release_year } = req.body;
+  db.query(
+    'INSERT INTO movies (title, genre, release_year) VALUES (?, ?, ?)',
+    [title, genre, release_year],
+    (err, result) =&gt; {
+      if (err) return res.status(500).json({ error: err.message });
+      res.status(201).json({ id: result.insertId, title, genre, release_year });
+    }
+  );
+});
+
+app.put('/movies/:id', (req, res) =&gt; {
+  const { title, genre, release_year } = req.body;
+  db.query(
+    'UPDATE movies SET title = ?, genre = ?, release_year = ? WHERE id = ?',
+    [title, genre, release_year, req.params.id],
+    (err) =&gt; {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ message: 'Movie updated' });
+    }
+  );
+});
+
+app.delete('/movies/:id', (req, res) =&gt; {
+  db.query('DELETE FROM movies WHERE id = ?', [req.params.id], (err) =&gt; {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: 'Movie deleted' });
+  });
+});
+
+app.listen(9000, () =&gt; console.log('Server running on port 9000'));</code></pre>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view React.js :</div>
+        <div class="cta-action"><a href="react-js.html" class="btn-cta">React.js</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script>window.PORTFOLIO_ROOT = '../';</script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

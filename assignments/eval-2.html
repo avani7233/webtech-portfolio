@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avani Timmanagoudar — Assignments | Eval 2</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header nav-dark-banner">
+    <a href="../index.html" class="site-brand">Avani Timmanagoudar</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="../about-me.html" class="nav-link">About Me</a></li>
+        <li class="nav-item">
+          <a href="../learning.html" class="nav-link dropdown-toggle">Learning <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../learning.html">Overview</a></li>
+            <li><a href="../learning/html.html">HTML</a></li>
+            <li><a href="../learning/css.html">CSS</a></li>
+            <li><a href="../learning/javascript.html">Javascript</a></li>
+            <li><a href="../learning/node-js.html">Node.js</a></li>
+            <li><a href="../learning/react-js.html">React.js</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../assignments.html" class="nav-link dropdown-toggle active">Assignments <span aria-hidden="true">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../assignments.html">Overview</a></li>
+            <li><a href="evaluation-1.html">Evaluation 1</a></li>
+            <li><a href="eval-2.html" class="active">Eval 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="../skills.html" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="../projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" aria-label="Open search bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero-banner hero-node hero-dark-scrim">
+    <div class="hero-content">
+      <h1 class="hero-title">Eval 2</h1>
+      <p class="hero-subtitle">Odd Numbers (Roll No: 109) &bull; Apartment Maintenance Management Application using Node.js</p>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <!-- Question Statement -->
+    <section class="section-block">
+      <h2 class="section-heading">Problem Statement (Odd Numbers)</h2>
+      <div class="student-identity-box">
+        <div class="identity-name">Develop an Apartment Maintenance Management Application using Node.js</div>
+        <ol class="clean-list" style="margin-top:12px;margin-bottom:0;">
+          <li>Create a login page for apartment residents and administrators.</li>
+          <li>Display apartment details, flat numbers, maintenance categories, and monthly charges.</li>
+          <li>Allow residents to submit maintenance requests using a complaint form.</li>
+          <li>Store maintenance requests in the database and update request status.</li>
+          <li>Fetch and display maintenance details along with payment information.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive Preview of the Solution -->
+    <section class="section-block">
+      <h2 class="section-heading">Interactive Application Preview</h2>
+      <p>
+        Test all 5 requirements below directly in the browser (the full Node.js + Express + MySQL backend implementation is provided right underneath in <a href="#solution-code">Solution Source Code</a> and saved in <code>assignments/eval-2-app/</code>).
+      </p>
+
+      <div class="eval-app-shell" id="apartment-app">
+        <div class="eval-app-topbar">
+          <div><strong>Apartment Maintenance Portal</strong> &mdash; Node.js / Express Demo</div>
+          <div id="session-banner" style="font-size:0.86rem;">Not signed in</div>
+        </div>
+
+        <div class="eval-app-body">
+          <!-- Requirement 1: Login Page -->
+          <div class="eval-panel" id="login-panel">
+            <h4>1. Resident &amp; Administrator Login</h4>
+            <div class="eval-grid-2">
+              <form id="eval-login-form">
+                <div class="eval-form-row">
+                  <label for="login-role">Role</label>
+                  <select id="login-role">
+                    <option value="resident">Resident (Flat A-109)</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+                <div class="eval-form-row">
+                  <label for="login-username">Username</label>
+                  <input type="text" id="login-username" value="avani_109" required />
+                </div>
+                <div class="eval-form-row">
+                  <label for="login-password">Password</label>
+                  <input type="password" id="login-password" value="resident123" required />
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="submit" class="btn-sm">Sign In</button>
+                  <button type="button" id="fill-resident-btn" class="btn-sm btn-sm-outline">Use Resident Demo</button>
+                  <button type="button" id="fill-admin-btn" class="btn-sm btn-sm-outline">Use Admin Demo</button>
+                </div>
+                <p id="login-feedback" style="margin:10px 0 0;font-size:0.85rem;color:#226e93;"></p>
+              </form>
+              <div style="font-size:0.88rem;color:#475569;">
+                <strong>Demo Credentials:</strong>
+                <ul class="clean-list" style="margin-top:8px;">
+                  <li><strong>Resident:</strong> <code>avani_109</code> / <code>resident123</code> (Flat A-109)</li>
+                  <li><strong>Administrator:</strong> <code>admin</code> / <code>admin123</code> (Can update request status &amp; mark payments)</li>
+                </ul>
+                <button type="button" id="logout-btn" class="btn-sm btn-sm-outline" style="display:none;">Sign Out</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirement 2: Apartment Details & Monthly Charges -->
+          <div class="eval-panel">
+            <h4>2. Apartment Details, Flat Numbers, Categories &amp; Monthly Charges</h4>
+            <div class="portfolio-table-wrap" style="margin-bottom:0;">
+              <table class="portfolio-table">
+                <thead>
+                  <tr>
+                    <th>Block</th>
+                    <th>Flat No</th>
+                    <th>Resident</th>
+                    <th>Maintenance Category</th>
+                    <th>Monthly Charge</th>
+                  </tr>
+                </thead>
+                <tbody id="apartments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Requirement 3 & 4: Complaint Form & Database Requests Table -->
+          <div class="eval-grid-2">
+            <div class="eval-panel">
+              <h4>3. Resident Maintenance Complaint Form</h4>
+              <form id="complaint-form">
+                <div class="eval-form-row">
+                  <label for="req-flat">Flat Number</label>
+                  <select id="req-flat">
+                    <option value="A-109">A-109 (Avani Timmanagoudar)</option>
+                    <option value="A-101">A-101 (Block A)</option>
+                    <option value="B-204">B-204 (Block B)</option>
+                    <option value="C-302">C-302 (Block C)</option>
+                  </select>
+                </div>
+                <div class="eval-form-row">
+                  <label for="req-category">Maintenance Category</label>
+                  <select id="req-category">
+                    <option value="Plumbing &amp; Water">Plumbing &amp; Water</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Lift &amp; Common Area">Lift &amp; Common Area</option>
+                    <option value="Security &amp; Sanitation">Security &amp; Sanitation</option>
+                  </select>
+                </div>
+                <div class="eval-form-row">
+                  <label for="req-desc">Issue Description</label>
+                  <textarea id="req-desc" rows="2" placeholder="Describe the maintenance issue..." required></textarea>
+                </div>
+                <button type="submit" class="btn-sm">Submit Request</button>
+                <p id="complaint-feedback" style="margin:8px 0 0;font-size:0.84rem;color:#166534;"></p>
+              </form>
+            </div>
+
+            <div class="eval-panel">
+              <h4>4. Stored Maintenance Requests &amp; Status Updates</h4>
+              <div class="portfolio-table-wrap" style="margin-bottom:0;">
+                <table class="portfolio-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Flat</th>
+                      <th>Category</th>
+                      <th>Description</th>
+                      <th>Status</th>
+                      <th>Admin Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="requests-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirement 5: Maintenance Details + Payment Information -->
+          <div class="eval-panel" style="margin-bottom:0;">
+            <h4>5. Maintenance Details &amp; Payment Information</h4>
+            <div class="portfolio-table-wrap" style="margin-bottom:0;">
+              <table class="portfolio-table">
+                <thead>
+                  <tr>
+                    <th>Flat No</th>
+                    <th>Category</th>
+                    <th>Monthly Charge</th>
+                    <th>Request Status</th>
+                    <th>Payment Status</th>
+                    <th>Payment Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="payments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Node.js + Express + MySQL Solution Code -->
+    <section class="section-block" id="solution-code">
+      <h2 class="section-heading">Complete Node.js + Express + MySQL Solution</h2>
+
+      <h3 class="sub-heading">1. MySQL Database Schema (<code>schema.sql</code>)</h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/eval-2-app/schema.sql</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>CREATE DATABASE IF NOT EXISTS apartment_maintenance;
+USE apartment_maintenance;
+
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL,
+  role ENUM('resident', 'admin') NOT NULL,
+  flat_no VARCHAR(20) DEFAULT NULL
+);
+
+CREATE TABLE apartments (
+  flat_no VARCHAR(20) PRIMARY KEY,
+  block_name VARCHAR(20) NOT NULL,
+  resident_name VARCHAR(100) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  monthly_charge DECIMAL(10, 2) NOT NULL
+);
+
+CREATE TABLE maintenance_requests (
+  request_id INT AUTO_INCREMENT PRIMARY KEY,
+  flat_no VARCHAR(20) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  description TEXT NOT NULL,
+  status ENUM('Pending', 'In Progress', 'Resolved') DEFAULT 'Pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (flat_no) REFERENCES apartments(flat_no)
+);
+
+CREATE TABLE payments (
+  payment_id INT AUTO_INCREMENT PRIMARY KEY,
+  flat_no VARCHAR(20) NOT NULL,
+  amount DECIMAL(10, 2) NOT NULL,
+  payment_status ENUM('Paid', 'Pending') DEFAULT 'Pending',
+  payment_date DATE DEFAULT NULL,
+  transaction_ref VARCHAR(60) DEFAULT NULL,
+  FOREIGN KEY (flat_no) REFERENCES apartments(flat_no)
+);
+
+INSERT INTO users (username, password, role, flat_no) VALUES
+('avani_109', 'resident123', 'resident', 'A-109'),
+('admin', 'admin123', 'admin', NULL);
+
+INSERT INTO apartments (flat_no, block_name, resident_name, category, monthly_charge) VALUES
+('A-109', 'Block A', 'Avani Timmanagoudar', 'Plumbing &amp; Water', 2500.00),
+('A-101', 'Block A', 'Rohan Kulkarni', 'Electrical', 2200.00),
+('B-204', 'Block B', 'Sneha Patil', 'Lift &amp; Common Area', 2800.00),
+('C-302', 'Block C', 'Karthik Rao', 'Security &amp; Sanitation', 2400.00);
+
+INSERT INTO payments (flat_no, amount, payment_status, payment_date, transaction_ref) VALUES
+('A-109', 2500.00, 'Paid', '2026-12-05', 'TXN-109-DEC'),
+('A-101', 2200.00, 'Pending', NULL, NULL),
+('B-204', 2800.00, 'Paid', '2026-12-03', 'TXN-204-DEC'),
+('C-302', 2400.00, 'Pending', NULL, NULL);</code></pre>
+      </div>
+
+      <h3 class="sub-heading">2. Node.js &amp; Express Server (<code>server.js</code>)</h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/eval-2-app/server.js</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>const express = require('express');
+const mysql = require('mysql2/promise');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'apartment_maintenance',
+  waitForConnections: true,
+  connectionLimit: 10
+});
+
+// Serve Login page as entry route
+app.get('/', (req, res) =&gt; {
+  res.sendFile(path.join(__dirname, 'public', 'login.html'));
+});
+
+// 1. Login endpoint for residents and administrators
+app.post('/api/login', async (req, res) =&gt; {
+  const { username, password, role } = req.body;
+  if (!username || !password || !role) {
+    return res.status(400).json({ error: 'Username, password, and role are required.' });
+  }
+  try {
+    const [rows] = await pool.query(
+      'SELECT user_id, username, role, flat_no FROM users WHERE username = ? AND password = ? AND role = ?',
+      [username.trim(), password, role]
+    );
+    if (rows.length === 0) {
+      return res.status(401).json({ error: 'Invalid credentials or role.' });
+    }
+    res.json({ message: 'Login successful', user: rows[0] });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 2. Display apartment details, flat numbers, categories, and monthly charges
+app.get('/api/apartments', async (req, res) =&gt; {
+  try {
+    const [rows] = await pool.query(
+      'SELECT flat_no, block_name, resident_name, category, monthly_charge FROM apartments ORDER BY flat_no'
+    );
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 3. Submit a maintenance request from the resident complaint form
+app.post('/api/requests', async (req, res) =&gt; {
+  const { flat_no, category, description } = req.body;
+  if (!flat_no || !category || !description) {
+    return res.status(400).json({ error: 'Flat number, category, and description are required.' });
+  }
+  try {
+    const [result] = await pool.query(
+      'INSERT INTO maintenance_requests (flat_no, category, description, status) VALUES (?, ?, ?, ?)',
+      [flat_no, category, description.trim(), 'Pending']
+    );
+    res.status(201).json({
+      message: 'Maintenance request submitted',
+      request_id: result.insertId
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 4a. Fetch stored maintenance requests
+app.get('/api/requests', async (req, res) =&gt; {
+  try {
+    const [rows] = await pool.query(
+      'SELECT request_id, flat_no, category, description, status, created_at FROM maintenance_requests ORDER BY request_id DESC'
+    );
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 4b. Update maintenance request status (Admin)
+app.patch('/api/requests/:id/status', async (req, res) =&gt; {
+  const { status } = req.body;
+  const allowed = ['Pending', 'In Progress', 'Resolved'];
+  if (!allowed.includes(status)) {
+    return res.status(400).json({ error: 'Invalid status value.' });
+  }
+  try {
+    const [result] = await pool.query(
+      'UPDATE maintenance_requests SET status = ? WHERE request_id = ?',
+      [status, req.params.id]
+    );
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Maintenance request not found.' });
+    }
+    res.json({ message: 'Request status updated', status });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 5a. Fetch maintenance details along with payment information
+app.get('/api/maintenance-payments', async (req, res) =&gt; {
+  try {
+    const [rows] = await pool.query(`
+      SELECT
+        a.flat_no,
+        a.block_name,
+        a.resident_name,
+        a.category,
+        a.monthly_charge,
+        COALESCE(
+          (SELECT r.status FROM maintenance_requests r
+           WHERE r.flat_no = a.flat_no
+           ORDER BY r.request_id DESC LIMIT 1),
+          'No Active Request'
+        ) AS request_status,
+        COALESCE(p.payment_status, 'Pending') AS payment_status,
+        p.payment_date,
+        p.transaction_ref
+      FROM apartments a
+      LEFT JOIN payments p ON a.flat_no = p.flat_no
+      ORDER BY a.flat_no
+    `);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 5b. Record / mark payment as Paid
+app.post('/api/payments/:flat_no/pay', async (req, res) =&gt; {
+  const flatNo = req.params.flat_no;
+  const txnRef = 'TXN-' + flatNo + '-' + Date.now().toString().slice(-4);
+  try {
+    await pool.query(
+      'UPDATE payments SET payment_status = "Paid", payment_date = CURDATE(), transaction_ref = ? WHERE flat_no = ?',
+      [txnRef, flatNo]
+    );
+    res.json({ message: 'Payment recorded', flat_no: flatNo, transaction_ref: txnRef });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(PORT, () =&gt; {
+  console.log(\`Apartment Maintenance server running at http://localhost:\${PORT}\`);
+});</code></pre>
+      </div>
+
+      <h3 class="sub-heading">3. Login Page (<code>public/login.html</code>)</h3>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>assignments/eval-2-app/public/login.html</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Apartment Maintenance — Login&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Apartment Maintenance Login&lt;/h2&gt;
+  &lt;form id="loginForm"&gt;
+    &lt;label&gt;Role:
+      &lt;select id="role"&gt;
+        &lt;option value="resident"&gt;Resident&lt;/option&gt;
+        &lt;option value="admin"&gt;Administrator&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;&lt;br /&gt;&lt;br /&gt;
+    &lt;label&gt;Username: &lt;input type="text" id="username" required /&gt;&lt;/label&gt;&lt;br /&gt;&lt;br /&gt;
+    &lt;label&gt;Password: &lt;input type="password" id="password" required /&gt;&lt;/label&gt;&lt;br /&gt;&lt;br /&gt;
+    &lt;button type="submit"&gt;Login&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id="msg"&gt;&lt;/p&gt;
+  &lt;script&gt;
+    document.getElementById('loginForm').addEventListener('submit', async (e) =&gt; {
+      e.preventDefault();
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: document.getElementById('role').value,
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('msg').textContent = data.error;
+        return;
+      }
+      localStorage.setItem('aptUser', JSON.stringify(data.user));
+      window.location.href = '/dashboard.html';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-row">
+        <div class="cta-label">Click to view Evaluation 1 :</div>
+        <div class="cta-action"><a href="evaluation-1.html" class="btn-cta">Evaluation 1</a></div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-label">Back to Assignments overview :</div>
+        <div class="cta-action"><a href="../assignments.html" class="btn-cta">Assignments</a></div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-label">Click to view skills :</div>
+        <div class="cta-action"><a href="../skills.html" class="btn-cta">Skills</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-info-fab">
+    <button type="button" class="info-fab-btn" aria-label="Portfolio details">i</button>
+    <div class="info-popover">
+      <strong>Web Tech Portfolio</strong><br />
+      Avani Timmanagoudar<br />
+      Roll No: 109 | USN: 01fe25bcs012<br />
+      Division: A | CSE Department
+    </div>
+  </div>
+
+  <script>window.PORTFOLIO_ROOT = '../';</script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      const apartments = [
+        { block: 'Block A', flatNo: 'A-109', resident: 'Avani Timmanagoudar', category: 'Plumbing & Water', charge: 2500 },
+        { block: 'Block A', flatNo: 'A-101', resident: 'Rohan Kulkarni', category: 'Electrical', charge: 2200 },
+        { block: 'Block B', flatNo: 'B-204', resident: 'Sneha Patil', category: 'Lift & Common Area', charge: 2800 },
+        { block: 'Block C', flatNo: 'C-302', resident: 'Karthik Rao', category: 'Security & Sanitation', charge: 2400 }
+      ];
+
+      let requests = [
+        { id: 1, flatNo: 'A-109', category: 'Plumbing & Water', desc: 'Kitchen sink pipe leakage', status: 'In Progress' },
+        { id: 2, flatNo: 'B-204', category: 'Lift & Common Area', desc: 'Corridor sensor light flickering', status: 'Pending' }
+      ];
+
+      const payments = {
+        'A-109': { status: 'Paid', date: '2026-12-05' },
+        'A-101': { status: 'Pending', date: '—' },
+        'B-204': { status: 'Paid', date: '2026-12-03' },
+        'C-302': { status: 'Pending', date: '—' }
+      };
+
+      let currentUser = null;
+      let nextRequestId = 3;
+
+      const sessionBanner = document.getElementById('session-banner');
+      const loginFeedback = document.getElementById('login-feedback');
+      const logoutBtn = document.getElementById('logout-btn');
+      const apartmentsTbody = document.getElementById('apartments-tbody');
+      const requestsTbody = document.getElementById('requests-tbody');
+      const paymentsTbody = document.getElementById('payments-tbody');
+
+      function statusBadge(status) {
+        if (status === 'Resolved' || status === 'Paid') {
+          return '<span class="status-pill status-resolved">' + status + '</span>';
+        }
+        if (status === 'In Progress') {
+          return '<span class="status-pill status-progress">' + status + '</span>';
+        }
+        return '<span class="status-pill status-pending">' + status + '</span>';
+      }
+
+      function renderAll() {
+        apartmentsTbody.innerHTML = apartments
+          .map(
+            (a) => `<tr>
+              <td>${a.block}</td>
+              <td><strong>${a.flatNo}</strong></td>
+              <td>${a.resident}</td>
+              <td>${a.category}</td>
+              <td>INR ${a.charge.toLocaleString('en-IN')}</td>
+            </tr>`
+          )
+          .join('');
+
+        requestsTbody.innerHTML = requests
+          .map((r) => {
+            const adminCtrl =
+              currentUser && currentUser.role === 'admin'
+                ? `<select data-req-id="${r.id}" class="status-select" style="padding:3px 6px;font-size:0.8rem;">
+                     <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                     <option value="In Progress" ${r.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                     <option value="Resolved" ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                   </select>`
+                : `<span style="font-size:0.8rem;color:#64748b;">Admin login required</span>`;
+            return `<tr>
+              <td>#${r.id}</td>
+              <td><strong>${r.flatNo}</strong></td>
+              <td>${r.category}</td>
+              <td>${r.desc}</td>
+              <td>${statusBadge(r.status)}</td>
+              <td>${adminCtrl}</td>
+            </tr>`;
+          })
+          .join('');
+
+        paymentsTbody.innerHTML = apartments
+          .map((a) => {
+            const latestReq = requests.find((r) => r.flatNo === a.flatNo);
+            const reqStatus = latestReq ? latestReq.status : 'No Active Request';
+            const pay = payments[a.flatNo] || { status: 'Pending', date: '—' };
+            const payBtn =
+              pay.status === 'Pending'
+                ? `<button type="button" class="btn-sm pay-now-btn" data-flat="${a.flatNo}">Mark Paid</button>`
+                : `<span style="font-size:0.8rem;color:#166534;">Completed</span>`;
+            return `<tr>
+              <td><strong>${a.flatNo}</strong></td>
+              <td>${a.category}</td>
+              <td>INR ${a.charge.toLocaleString('en-IN')}</td>
+              <td>${reqStatus === 'No Active Request' ? reqStatus : statusBadge(reqStatus)}</td>
+              <td>${statusBadge(pay.status)}</td>
+              <td>${pay.date}</td>
+              <td>${payBtn}</td>
+            </tr>`;
+          })
+          .join('');
+
+        document.querySelectorAll('.status-select').forEach((sel) => {
+          sel.addEventListener('change', (e) => {
+            const id = parseInt(e.target.getAttribute('data-req-id'), 10);
+            const req = requests.find((item) => item.id === id);
+            if (req) {
+              req.status = e.target.value;
+              renderAll();
+            }
+          });
+        });
+
+        document.querySelectorAll('.pay-now-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const flat = e.target.getAttribute('data-flat');
+            payments[flat] = { status: 'Paid', date: '2026-12-17' };
+            renderAll();
+          });
+        });
+      }
+
+      document.getElementById('fill-resident-btn').addEventListener('click', () => {
+        document.getElementById('login-role').value = 'resident';
+        document.getElementById('login-username').value = 'avani_109';
+        document.getElementById('login-password').value = 'resident123';
+      });
+
+      document.getElementById('fill-admin-btn').addEventListener('click', () => {
+        document.getElementById('login-role').value = 'admin';
+        document.getElementById('login-username').value = 'admin';
+        document.getElementById('login-password').value = 'admin123';
+      });
+
+      document.getElementById('eval-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const role = document.getElementById('login-role').value;
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        const validResident = role === 'resident' && username === 'avani_109' && password === 'resident123';
+        const validAdmin = role === 'admin' && username === 'admin' && password === 'admin123';
+
+        if (!validResident && !validAdmin) {
+          loginFeedback.style.color = '#b91c1c';
+          loginFeedback.textContent = 'Invalid demo credentials. Click "Use Resident Demo" or "Use Admin Demo".';
+          return;
+        }
+
+        currentUser = { username, role };
+        sessionBanner.textContent =
+          role === 'admin'
+            ? 'Signed in as: Administrator (' + username + ')'
+            : 'Signed in as: Resident (' + username + ' — Flat A-109)';
+        loginFeedback.style.color = '#166534';
+        loginFeedback.textContent = 'Login successful! Role active: ' + role.toUpperCase() + '.';
+        logoutBtn.style.display = 'inline-flex';
+        renderAll();
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        sessionBanner.textContent = 'Not signed in';
+        loginFeedback.textContent = '';
+        logoutBtn.style.display = 'none';
+        renderAll();
+      });
+
+      document.getElementById('complaint-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const flatNo = document.getElementById('req-flat').value;
+        const category = document.getElementById('req-category').value;
+        const desc = document.getElementById('req-desc').value.trim();
+        if (!desc) return;
+
+        requests.unshift({
+          id: nextRequestId++,
+          flatNo,
+          category,
+          desc,
+          status: 'Pending'
+        });
+        document.getElementById('req-desc').value = '';
+        document.getElementById('complaint-feedback').textContent =
+          'Complaint submitted for ' + flatNo + ' and saved with status "Pending".';
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
